@@ -1,0 +1,35 @@
+# Environment variables and API keys
+.env
+.env.*
+!.env.example
+
+# Credentials and private keys
+credentials.json
+secrets.json
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Sensitive business and customer data
+private/
+customer_data/
+prospect_data/
+
+# Dependencies
+node_modules/
+
+# Logs and temporary files
+*.log
+*.tmp
+temp/
+
+# macOS system files
+.DS_Store
+
+# Local editor settings
+.vscode/
+# Development exercises and AI conversation transcripts
+/04 - Testing and Quality Assurance/Practice.js
+/01 - Business Foundation/claude chat.txt

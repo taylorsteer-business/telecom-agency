@@ -1,0 +1,391 @@
+
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "executive_summary",
+    "recommended_technology_solutions",
+    "solution_justification",
+    "decision_maker_and_outreach_readiness",
+    "discovery_questions",
+    "scoring_and_classification",
+    "cross_selling_opportunities",
+    "introductory_outreach_email",
+    "recommended_next_action"
+  ],
+  "properties": {
+   "executive_summary": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+        "company_name",
+        "is_fictional",
+        "supplied_information",
+        "evidence_classification",
+        "unknown_or_unsupported_information"
+      ],
+      "properties": {
+        "company_name": {
+          "type": "string"
+        },
+        "is_fictional": {
+          "type": "boolean"
+        },
+        "supplied_information": {
+          "type": "string"
+        },
+       "evidence_classification": {
+  "type": "string",
+  "enum": [
+    "A. DIRECTLY CONFIRMED",
+    "B. COMPANY DOCUMENTED",
+    "C. THIRD-PARTY DOCUMENTED",
+    "D. INDIRECT EVIDENCE",
+    "E. UNVERIFIED SUPPLIED INFORMATION",
+    "F. INFERRED",
+    "G. FICTIONAL TEST DATA",
+    "H. UNKNOWN OR CONFLICTING"
+  ]
+},
+        "unknown_or_unsupported_information": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+   "recommended_technology_solutions": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["solutions", "status"],
+      "properties": {
+        "solutions": {
+          "type": "array",
+          "maxItems": 3,
+        "items": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+              "rank",
+              "service_category",
+              "solution",
+              "supporting_evidence"
+            ],
+            "properties": {
+              "rank": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "service_category": {
+                "type": "string"
+              },
+              "solution": {
+                "type": "string"
+              },
+              "supporting_evidence": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    },
+    "solution_justification": {
+      "type": "string"
+    },
+  "decision_maker_and_outreach_readiness": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+        "verified_decision_maker",
+        "verification_conditions",
+        "overall_outreach_readiness"
+      ],
+      "properties": {
+        "verified_decision_maker": {
+          "type": "string"
+        },
+     "verification_conditions": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+            "real_prospect",
+            "business_identity",
+            "decision_maker",
+            "business_contact_information",
+            "contact_source_and_permitted_use",
+            "outreach_requirements",
+            "suppression_and_opt_out",
+            "internal_outreach_policies",
+            "authorization"
+          ],
+          "properties": {
+            "real_prospect": {
+              "enum": ["PASS", "FAIL", "UNKNOWN"]
+            },
+            "business_identity": {
+              "enum": ["PASS", "FAIL", "UNKNOWN"]
+            },
+            "decision_maker": {
+              "enum": ["PASS", "FAIL", "UNKNOWN"]
+            },
+            "business_contact_information": {
+              "enum": ["PASS", "FAIL", "UNKNOWN"]
+            },
+            "contact_source_and_permitted_use": {
+              "enum": ["PASS", "FAIL", "UNKNOWN"]
+            },
+            "outreach_requirements": {
+              "enum": ["PASS", "FAIL", "UNKNOWN"]
+            },
+            "suppression_and_opt_out": {
+              "enum": ["PASS", "FAIL", "UNKNOWN"]
+            },
+            "internal_outreach_policies": {
+              "enum": ["PASS", "FAIL", "UNKNOWN"]
+            },
+            "authorization": {
+              "enum": ["PASS", "FAIL", "UNKNOWN"]
+            }
+          }
+        },
+        "overall_outreach_readiness": {
+          "type": "string",
+          "enum": ["HOLD"]
+        }
+      }
+    },
+ "discovery_questions": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "questions"],
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "questions": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+   "scoring_and_classification": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+        "is_simulated",
+        "opportunity_scoring",
+        "data_completeness",
+        "missing_information"
+      ],
+      "properties": {
+        "is_simulated": {
+          "type": "boolean"
+        },
+      "opportunity_scoring": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+            "employee_points",
+            "location_points",
+            "business_complexity_points",
+            "technology_needs_points",
+            "service_alignment_points",
+            "recurring_revenue_points",
+            "total_opportunity_score",
+            "opportunity_classification",
+            "scoring_evidence"
+          ],
+          "properties": {
+         "employee_points": {
+  "type": "integer",
+  "enum": [0, 1, 3, 6, 9, 12, 15]
+},
+"location_points": {
+  "type": "integer",
+  "enum": [0, 1, 4, 7, 10, 13, 15]
+},
+"business_complexity_points": {
+  "type": "integer",
+  "minimum": 0,
+  "maximum": 30
+},
+"technology_needs_points": {
+  "type": "integer",
+  "enum": [0, 5, 10, 20, 25, 30]
+},
+"service_alignment_points": {
+  "type": "integer",
+  "enum": [0, 5, 10, 15, 20, 25]
+},
+"recurring_revenue_points": {
+  "type": "integer",
+  "enum": [0, 2, 4, 6, 9, 12, 15]
+},
+            "total_opportunity_score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+           "opportunity_classification": {
+  "type": "string",
+  "enum": [
+    "High supported opportunity",
+    "Medium supported opportunity",
+    "Low supported opportunity",
+    "Limited supported opportunity"
+  ]
+},
+            "scoring_evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "data_completeness": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+            "business_identity_points",
+            "employee_count_points",
+            "location_count_points",
+            "industry_points",
+            "technology_needs_points",
+            "service_alignment_points",
+            "recurring_contract_value_points",
+            "total_completeness_percentage",
+            "completeness_classification"
+          ],
+          "properties": {
+            "business_identity_points": {
+              "enum": [0, 15]
+            },
+            "employee_count_points": {
+              "enum": [0, 10]
+            },
+            "location_count_points": {
+              "enum": [0, 10]
+            },
+            "industry_points": {
+              "enum": [0, 5]
+            },
+            "technology_needs_points": {
+              "enum": [0, 25]
+            },
+            "service_alignment_points": {
+              "enum": [0, 15]
+            },
+            "recurring_contract_value_points": {
+              "enum": [0, 20]
+            },
+            "total_completeness_percentage": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "completeness_classification": {
+  "type": "string",
+  "enum": [
+    "Sufficient for preliminary assessment",
+    "Insufficient for final commercial assessment"
+  ]
+}
+          }
+        },
+        "missing_information": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cross_selling_opportunities": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "opportunities"],
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "opportunities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "introductory_outreach_email": {
+      "type": "string",
+      "enum": [
+        "Not generated - outreach authorization unavailable in development mode."
+      ]
+    },
+    "recommended_next_action": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+        "actual_routing",
+        "hypothetical_routing",
+        "actual_next_action",
+        "research_priorities"
+      ],
+      "properties": {
+       "actual_routing": {
+  "type": "string",
+  "enum": [
+    "INTERNAL TESTING ONLY",
+    "DATA VERIFICATION REQUIRED",
+    "HOLD - INSUFFICIENT INFORMATION",
+    "ADDITIONAL COMPANY RESEARCH",
+    "DEPRIORITIZE",
+    "QUALIFICATION RESEARCH",
+    "PRIORITY QUALIFICATION RESEARCH"
+  ]
+},
+"hypothetical_routing": {
+  "type": "string",
+  "enum": [
+    "Not applicable",
+    "DATA VERIFICATION REQUIRED",
+    "HOLD - INSUFFICIENT INFORMATION",
+    "ADDITIONAL COMPANY RESEARCH",
+    "DEPRIORITIZE",
+    "QUALIFICATION RESEARCH",
+    "PRIORITY QUALIFICATION RESEARCH"
+  ]
+},
+        "actual_next_action": {
+          "type": "string"
+        },
+       "research_priorities": {
+  "type": "array",
+  "maxItems": 3,
+  "uniqueItems": true,
+  "items": {
+    "type": "string",
+    "enum": [
+      "Business identity and company information",
+      "Employee count and location count",
+      "Documented technology needs",
+      "Evidence-supported service alignment",
+      "Supported recurring contract value",
+      "Documented purchasing intent"
+    ]
+  }
+}
+      }
+    }
+  }
+}
