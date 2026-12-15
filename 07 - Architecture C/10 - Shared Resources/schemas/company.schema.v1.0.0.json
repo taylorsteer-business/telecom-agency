@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Standardized Company Data Contract",
+  "description": "Architecture C universal company record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "metadata",
+    "company",
+    "sources",
+    "evidence",
+    "industry_extensions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "environment",
+        "is_fictional",
+        "created_at",
+        "updated_at"
+      ],
+      "properties": {
+        "environment": {
+          "enum": [
+            "DEVELOPMENT",
+            "TEST",
+            "PRODUCTION"
+          ]
+        },
+        "is_fictional": {
+          "type": "boolean"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "company": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "website",
+        "industry",
+        "employee_count",
+        "location_count",
+        "country"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "website": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "industry": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "employee_count": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "location_count": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "country": {
+          "type": ["string", "null"],
+          "pattern": "^[A-Z]{2}$"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence_item"
+      }
+    },
+    "industry_extensions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "source_type",
+        "source_url",
+        "collected_at"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_type": {
+          "enum": [
+            "MANUAL_INPUT",
+            "COMPANY_WEBSITE",
+            "PUBLIC_RECORD",
+            "THIRD_PARTY_API",
+            "DIRECT_DISCOVERY",
+            "TEST_DATA",
+            "OTHER"
+          ]
+        },
+        "source_url": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "collected_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "evidence_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "source_id",
+        "field_path",
+        "claim",
+        "verification_status"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "field_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification_status": {
+          "enum": [
+            "VERIFIED",
+            "UNVERIFIED",
+            "CONFLICTING",
+            "UNKNOWN",
+            "FICTIONAL"
+          ]
+        }
+      }
+    }
+  },
+    "allOf": [
+    {
+      "if": {
+        "type": "object",
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "environment": {
+                "const": "PRODUCTION"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "is_fictional": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
